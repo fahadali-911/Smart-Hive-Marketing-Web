@@ -33,3 +33,32 @@
   window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
 
 })();
+
+(() => {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const tracked = ['source', 'plan', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  const clean = value => (value || '').replace(/[^a-zA-Z0-9 _.,:+\-\/]/g, '').slice(0, 160);
+
+  tracked.forEach(name => {
+    const field = form.elements.namedItem(name);
+    if (field) field.value = clean(params.get(name));
+  });
+
+  const source = clean(params.get('source')).toLowerCase();
+  const plan = clean(params.get('plan')).toLowerCase();
+  const attribution = document.getElementById('contact-attribution');
+  const service = form.elements.namedItem('service');
+
+  if (source === 'aesthetics') {
+    if (service && !service.value) service.value = 'Connected growth system';
+    const plans = { basic: 'Basic ($299/month)', pro: 'Pro ($549/month)', ultra: 'Ultra (from $999/month)' };
+    const planName = plans[plan] ? `${plans[plan]} package selected. ` : '';
+    if (attribution) {
+      attribution.textContent = `${planName}We'll use this inquiry for your free med spa growth audit.`;
+      attribution.hidden = false;
+    }
+  }
+})();

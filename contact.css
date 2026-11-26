@@ -121,6 +121,7 @@ body { background: #faf8f5; color: #10202a; }
 .contact-card-head { margin-bottom: 30px; }
 .contact-card-head h2 { margin-bottom: 10px; font-size: clamp(1.9rem, 3vw, 2.65rem) !important; }
 .contact-card-head p { margin: 0; color: #536471; }
+.contact-card-head .contact-attribution { margin-top: 16px; padding: 11px 13px; border-left: 3px solid var(--green, #2a5d4a); border-radius: 0 8px 8px 0; background: rgba(42, 93, 74, .08); color: var(--navy, #0c1a24); font-size: .78rem; font-weight: 700; line-height: 1.5; }
 
 .contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .contact-field { display: grid; gap: 8px; }
@@ -199,3 +200,11 @@ textarea.contact-control { min-height: 132px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .contact-hero-visual img { transition: none; }
 }
+
+/* Direct email option, under the three steps. */
+.contact-direct { max-width: 500px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(12, 26, 36, .1); }
+.contact-direct-title { margin: 0 0 6px; color: #0c1a24; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; font-weight: 500; }
+.contact-direct p:not(.contact-direct-title) { margin: 0 0 12px; color: #536471; font-size: .92rem; line-height: 1.6; }
+.contact-direct .sh-email-link { color: #2a5d4a; font-size: 1rem; }
+.contact-direct .sh-email-link i { color: #c98a2c; }
+.contact-direct .sh-email-link:hover, .contact-direct .sh-email-link:focus-visible { color: #1e4436; }

@@ -6,6 +6,8 @@
   once in /partials. This script stamps them into every page between marker
   comments, sets the active menu item per page and fills in the one audit link.
 
+  The public contact email is set once below (CONTACT_EMAIL).
+
   Edit a partial, then run:  npm run build:shared
   Check without writing:     npm run build:shared -- --check
 */
@@ -14,6 +16,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const AUDIT_URL = '/contact?source=growth-audit-cta#contact-form';
+// The public business email, used by the footer and every inline email link (partials/email.html).
+const CONTACT_EMAIL = 'fawad@smarthivemarketing.com';
 
 // Every page, the menu item it highlights, and whether it gets the closing band.
 const PAGES = [
@@ -22,6 +26,7 @@ const PAGES = [
   { file: 'growth leak.html', nav: 'leaks', header: true, cta: true },
   { file: 'case-studies.html', nav: 'cases', header: true, cta: true },
   { file: 'case-studies/afuri.html', nav: 'cases', header: true, cta: true },
+  { file: 'aesthetics.html', nav: null, header: false, cta: false }, // ad landing page: own minimal header and conversion close
   { file: 'contact.html', nav: 'contact', header: true, cta: false }, // the form is the call to action
   { file: 'blogs/index.html', nav: 'blog', header: true, cta: true },
   { file: 'blogs/find-the-constraint-medspa-growth.html', nav: 'blog', header: true, cta: true },
@@ -32,6 +37,9 @@ const PAGES = [
 
 const partial = (name) => fs.readFileSync(path.join(ROOT, 'partials', name + '.html'), 'utf8')
   .replace(/\{\{AUDIT_URL\}\}/g, AUDIT_URL)
+  // Display version may wrap after the @ in narrow columns.
+  .replace(/\{\{CONTACT_EMAIL_DISPLAY\}\}/g, CONTACT_EMAIL.replace('@', '@<wbr>'))
+  .replace(/\{\{CONTACT_EMAIL\}\}/g, CONTACT_EMAIL)
   .replace(/\s+$/, '');
 
 function setActive(html, nav) {
@@ -67,7 +75,9 @@ function apply(html, name, body, openRe, closeTag, extraRemovals = []) {
 }
 
 const check = process.argv.includes('--check');
-const header = partial('header'), cta = partial('cta'), footer = partial('footer');
+const header = partial('header'), cta = partial('cta'), footer = partial('footer'), email = partial('email');
+// Inline email links: every <!-- shared:email --> ... <!-- /shared:email --> pair on a page.
+const EMAIL_MARKS = /<!-- shared:email -->[\s\S]*?<!-- \/shared:email -->/g;
 let changed = 0, problems = [];
 
 for (const page of PAGES) {
@@ -86,6 +96,7 @@ for (const page of PAGES) {
     const out = apply(html, 'cta', cta, /<section class="final-cta"[^>]*>/, '</section>');
     if (out == null) problems.push(page.file + ': no closing band found'); else html = out;
   }
+  html = html.replace(EMAIL_MARKS, () => `<!-- shared:email -->${email}<!-- /shared:email -->`);
   const out = apply(html, 'footer', footer, /<footer class="site-footer"[^>]*>/, '</footer>');
   if (out == null) problems.push(page.file + ': no footer found'); else html = out;
 

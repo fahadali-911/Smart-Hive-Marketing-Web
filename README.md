@@ -11,6 +11,7 @@ A responsive marketing website for **SmartHive Marketing**, focused on helping m
 | `growth leak.html` | Growth-leak diagnostic and patient-journey content |
 | `case-studies.html` | Case Studies hub (`/case-studies`): hero and featured case-study cards |
 | `case-studies/afuri.html` | Afuri Aesthetics & Wellness case study (`/case-studies/afuri`) |
+| `aesthetics.html` | SmartHive Aesthetics conversion landing page (`/aesthetics`) |
 | `blogs/index.html` | Blog index and article template, with production empty state and optional local draft preview |
 | `blogs/blog.css`, `blogs/blog.js`, `blogs/blog-content.js` | Blog styles, shared shell behaviour and the content layer |
 | `blogs/blog-preview.js` | Local draft preview only; exclude from launch |
@@ -33,6 +34,9 @@ A responsive marketing website for **SmartHive Marketing**, focused on helping m
 |-- case-studies.html
 |-- case-studies/
 |   |-- afuri.html
+|-- aesthetics.html
+|-- aesthetics.css
+|-- aesthetics.js
 |-- case-studies.css
 |-- blogs/
 |   |-- index.html

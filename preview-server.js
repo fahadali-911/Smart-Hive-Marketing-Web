@@ -9,6 +9,7 @@ const routes = {
   '/growth-leaks': 'growth leak.html',
   '/case-studies': 'case-studies.html',
   '/case-studies/afuri': 'case-studies/afuri.html',
+  '/aesthetics': 'aesthetics.html',
   '/contact': 'contact.html',
   '/blog': 'blogs/index.html',
   '/blog/': 'blogs/index.html',

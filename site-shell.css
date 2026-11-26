@@ -780,3 +780,23 @@ body.menu-open { overflow: hidden; }
 /* Keep the header button text white even where a page resets link colours (e.g. the Blog). */
 .site-header .home-nav-cta,
 .site-header .home-nav-cta:hover { color: #fff; }
+
+/* ==========================================================================
+   Public email link (footer, Contact page, aesthetics page). No permanent
+   underline: identified by colour and the envelope; underline draws on hover.
+   ========================================================================== */
+.sh-email-link { display: inline-flex; max-width: 100%; align-items: baseline; gap: .5em; color: inherit; font-weight: 700; text-decoration: none; overflow-wrap: break-word; transition: color 280ms ease; }
+.sh-email-link i { flex: none; font-size: .92em; transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
+.sh-email-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms cubic-bezier(.22, 1, .36, 1); }
+.sh-email-link:hover span, .sh-email-link:focus-visible span { background-size: 100% 1px; }
+.sh-email-link:hover i, .sh-email-link:focus-visible i { transform: translateX(2px); }
+.sh-email-link:focus-visible { border-radius: 3px; outline: 2px solid #c98a2c; outline-offset: 3px; }
+.site-footer .footer-contact { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.site-footer .footer-contact-label { margin: 0 0 8px; color: #6f8590; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.site-footer .footer-contact .sh-email-link { color: #e6edf0; font-size: .84rem; font-weight: 600; }
+.site-footer .footer-contact .sh-email-link i { color: #e5a84b; }
+.site-footer .footer-contact .sh-email-link:hover, .site-footer .footer-contact .sh-email-link:focus-visible { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .sh-email-link, .sh-email-link i, .sh-email-link span { transition: none; }
+  .sh-email-link:hover i, .sh-email-link:focus-visible i { transform: none; }
+}
