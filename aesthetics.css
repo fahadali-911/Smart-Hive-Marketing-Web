@@ -88,33 +88,7 @@ body.aesthetics-page { margin: 0; overflow-x: hidden; background: var(--ae-cream
 
 /* Problems */
 .ae-problem { background: #fff; }
-.ae-problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 18px; }
-/* Problem cards: compact editorial cards with the solution built in. */
-.ae-problem-card { --ae-ease: cubic-bezier(.2, .7, .2, 1); position: relative; display: flex; flex-direction: column; padding: 24px 26px 22px; overflow: hidden; border: 1px solid rgba(12, 26, 36, .09); border-radius: 16px; background: #fcfbf8; box-shadow: 0 1px 2px rgba(12, 26, 36, .04); transition: transform 300ms var(--ae-ease), box-shadow 300ms ease, border-color 300ms ease; }
-.ae-problem-card::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--ae-green), #4f8c74); transform: scaleX(0); transform-origin: left; transition: transform 380ms var(--ae-ease); content: ""; }
-.ae-problem-card:hover,
-html.ae-motion .ae-problem-card[data-ae-reveal].is-in:hover { z-index: 1; border-color: rgba(42, 93, 74, .28); box-shadow: 0 16px 34px -18px rgba(12, 26, 36, .22); transform: translateY(-4px); }
-.ae-problem-card:hover::before { transform: scaleX(1); }
-.ae-problem-top { display: flex; margin-bottom: 16px; align-items: center; justify-content: space-between; }
-.ae-problem-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(42, 93, 74, .16); border-radius: 12px; background: #eef5f1; color: var(--ae-green); font-size: .9rem; transition: transform 300ms var(--ae-ease), background-color 300ms ease; }
-.ae-problem-card:hover .ae-problem-icon { background: #e3efe8; transform: translateY(-2px); }
-.ae-card-number { color: #a9a196; font-family: var(--ae-serif); font-size: .95rem; font-style: italic; letter-spacing: .02em; }
-.ae-problem-card h3 { margin: 0 0 8px; color: var(--ae-navy); font-family: var(--ae-serif); font-size: 1.32rem; font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
-.ae-problem-card > p { margin: 0 0 16px; color: #5d6b74; font-size: .88rem; line-height: 1.6; }
-.ae-problem-solution { margin: auto -26px -22px; padding: 14px 26px 16px; border-top: 1px solid rgba(42, 93, 74, .12); background: #f2f7f4; transition: background-color 300ms ease; }
-.ae-problem-card:hover .ae-problem-solution { background: #eaf3ee; }
-.ae-problem-solution strong { display: flex; margin-bottom: 5px; align-items: center; gap: 7px; color: var(--ae-green); font-size: .64rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-.ae-problem-solution strong i { font-size: .62rem; }
-.ae-problem-solution p { margin: 0; color: var(--ae-ink); font-size: .82rem; font-weight: 500; line-height: 1.55; }
-/* Staggered entrance, one beat per column; transitions stay free for hover. */
-html.ae-motion .ae-problem-card[data-ae-reveal] { transition: transform 300ms cubic-bezier(.2, .7, .2, 1), box-shadow 300ms ease, border-color 300ms ease; }
-html.ae-motion .ae-problem-card[data-ae-reveal].is-in { animation: ae-card-in 400ms cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--ae-col, 0) * 80ms); }
-.ae-problem-card:nth-child(3n + 2) { --ae-col: 1; }
-.ae-problem-card:nth-child(3n) { --ae-col: 2; }
 @keyframes ae-card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.ae-problem .ae-center-action { margin-top: 40px; }
-/* Two lines reserved for each solution so dividers line up across a row. */
-@media (min-width: 681px) { .ae-problem-solution p { min-height: calc(2 * 1.55em); } }
 
 /* System */
 .ae-system { overflow: hidden; background: var(--ae-navy); color: #fff; }
@@ -512,7 +486,6 @@ html.ae-motion [data-ae-reveal].is-in { opacity: 1; transform: none; }
 
 @media (max-width: 1100px) {
   .ae-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(350px, .75fr); gap: 44px; }
-  .ae-problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ae-system-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 0; }
   .ae-system-flow::before { display: none; }
 }
@@ -551,10 +524,7 @@ html.ae-motion [data-ae-reveal].is-in { opacity: 1; transform: none; }
   .ae-hero-panel li { font-size: .58rem; }
   .ae-target-card { right: 8px; width: 165px; padding: 17px; }
   .ae-target-card strong { font-size: 2.4rem; }
-  .ae-problem-grid, .ae-system-flow { grid-template-columns: minmax(0, 1fr); }
-  .ae-problem-card { padding: 22px 22px 20px; }
-  .ae-problem-solution { margin: auto -22px -20px; padding: 14px 22px 16px; }
-  .ae-problem .ae-center-action { margin-top: 32px; }
+  .ae-system-flow { grid-template-columns: minmax(0, 1fr); }
   .ae-system-flow li { padding: 0 6px; }
   .ae-system-flow h3 { font-size: 1.45rem; }
   .ae-treatment-visual { height: 300px; margin-top: 24px; border-radius: 140px 140px 16px 16px; }
@@ -593,16 +563,13 @@ html.ae-motion [data-ae-reveal].is-in { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   .ae-system-link::after, .ae-system-link i { transition: none; }
   html.ae-motion [data-ae-reveal] { opacity: 1; transform: none; transition: none; }
-  .ae-button, .ae-button i, .ae-problem-card, .ae-system-flow li > i { transition: none; }
-  .ae-problem-card::before, .ae-problem-icon, .ae-problem-solution { transition: none; }
+  .ae-button, .ae-button i, .ae-system-flow li > i { transition: none; }
   .ae-feature, .ae-mock-browser, .ae-mock-phone, .ae-mock-screen img, .ae-mock-phone-screen img, .ae-feature-link::after, .ae-feature-link i, .ae-feature-points li::after, .ae-feature-icon, .ae-feature-points h4 { transition: none; }
   .ae-feature:hover .ae-mock-browser, .ae-feature:hover .ae-mock-phone, .ae-feature-visual:hover .ae-mock-phone, .ae-feature:hover .ae-mock-screen img { transform: none; }
   .ae-treatment, .ae-treatment::before, .ae-treatment-num, .ae-treatment-icon, .ae-treatment-copy, .ae-treatment-arrow, .ae-treatment-visual img { transition: none; }
   .ae-treatment:hover .ae-treatment-icon, .ae-treatment.is-active .ae-treatment-icon, .ae-treatment:hover .ae-treatment-copy, .ae-treatment.is-active .ae-treatment-copy, .ae-treatment-visual img { transform: none; }
   .ae-treatment:hover .ae-treatment-arrow, .ae-treatment.is-active .ae-treatment-arrow { transform: rotate(-45deg); }
   html.ae-motion .ae-treatment[data-ae-reveal].is-in, html.ae-motion .ae-treatment[data-ae-reveal].is-in::after { animation: none; }
-  .ae-problem-card:hover, .ae-problem-card:hover .ae-problem-icon, html.ae-motion .ae-problem-card[data-ae-reveal].is-in:hover { transform: none; }
-  html.ae-motion .ae-problem-card[data-ae-reveal].is-in { animation: none; }
 }
 
 /* Minimal landing-page header: brand only.
@@ -954,3 +921,107 @@ html.ae-motion .ae-msys-media[data-ae-reveal] { transition-delay: 150ms; }
 .ae-final-direct { margin: 22px 0 0 !important; color: #b3c3ca !important; font-size: .88rem; }
 .ae-final-direct .sh-email-link { color: #e4bd7b; }
 .ae-final-direct .sh-email-link:hover, .ae-final-direct .sh-email-link:focus-visible { color: #f0d09a; }
+
+/* ==========================================================================
+   Growth problems: staggered waterfall of six problem/solution cards along
+   the patient journey. Entrance runs once; content is visible without JS.
+   ========================================================================== */
+.ae-problem { padding-block: clamp(80px, 9vw, 128px); overflow: hidden; background: radial-gradient(circle at 4% 0%, rgba(42, 93, 74, .06), transparent 36%), linear-gradient(180deg, #fff 0%, #fbf9f5 100%); }
+.ae-problem-head { display: grid; margin-bottom: 44px; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
+.aesthetics-page .ae-problem-titles h2 { margin-bottom: 14px; font-size: clamp(2.3rem, 4vw, 3.6rem) !important; line-height: 1.04; }
+.ae-problem-sub { margin: 0 !important; color: var(--ae-green) !important; font-family: var(--ae-serif); font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-style: italic; line-height: 1.25 !important; }
+.ae-problem-mark { padding-bottom: 2px; background: linear-gradient(var(--ae-gold), var(--ae-gold)) 0 100% / 100% 2px no-repeat; }
+html.ae-motion .ae-problem-head:not(.is-in) .ae-problem-mark { background-size: 0 2px; }
+html.ae-motion .ae-problem-head.is-in .ae-problem-mark { transition: background-size 900ms cubic-bezier(.22, 1, .36, 1) 450ms; }
+.ae-problem-intro { margin: 0 !important; padding-left: 22px; border-left: 1px solid rgba(201, 138, 44, .45); color: #56656e !important; font-size: .96rem; }
+
+/* Journey rail: the six stages, lit in step with the cards. */
+.ae-prail { position: relative; display: grid; margin: 0 0 34px; padding: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; }
+.ae-prail::before, .ae-prail::after { position: absolute; top: 5px; right: 8.33%; left: 8.33%; height: 1px; background: rgba(42, 93, 74, .18); content: ""; }
+.ae-prail::after { background: linear-gradient(90deg, var(--ae-green), var(--ae-gold)); transform-origin: left; }
+.ae-prail li { position: relative; display: grid; justify-items: center; gap: 10px; color: #6c7a82; font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+.ae-prail li span { width: 11px; height: 11px; border: 1.5px solid var(--ae-green); border-radius: 50%; background: var(--ae-green); box-shadow: 0 0 0 4px #fdfcfa; }
+.ae-prail li:last-child span { border-color: var(--ae-gold); background: var(--ae-gold); }
+
+/* Waterfall grid: columns step down so the eye travels diagonally. */
+.ae-pgrid { display: grid; margin: 0; padding: 0 0 112px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; list-style: none; }
+.ae-pcard:nth-child(3n + 2) { translate: 0 56px; }
+.ae-pcard:nth-child(3n) { translate: 0 112px; }
+.ae-pcard article { position: relative; display: flex; height: 100%; padding: 24px 24px 20px; flex-direction: column; border: 1px solid rgba(12, 26, 36, .08); border-radius: 20px; background: #fdfcf9; box-shadow: 0 1px 2px rgba(12, 26, 36, .04); transition: transform 340ms cubic-bezier(.22, 1, .36, 1), box-shadow 340ms ease, border-color 340ms ease; }
+.ae-pcard-top { display: flex; margin-bottom: 18px; align-items: center; justify-content: space-between; gap: 12px; }
+.ae-pcard-icon { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(42, 93, 74, .18); border-radius: 13px; background: #eef5f1; color: var(--ae-green); font-size: .95rem; transition: transform 340ms cubic-bezier(.22, 1, .36, 1), background-color 340ms ease, color 340ms ease; }
+.ae-pcard-stage { color: #7b858a; font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.ae-pcard-stage b { margin-right: 4px; color: #b08a4f; font-family: var(--ae-serif); font-size: 1.05rem; font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.ae-pcard h3 { margin: 0 0 8px; color: var(--ae-navy); font-family: var(--ae-serif); font-size: clamp(1.28rem, 1.7vw, 1.45rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
+.ae-pcard-problem { margin: 0 0 18px !important; color: #5a6971 !important; font-size: .9rem; line-height: 1.6 !important; }
+.ae-pcard-solution { margin-top: auto; padding: 14px 16px 15px; border: 1px solid rgba(42, 93, 74, .12); border-radius: 14px; background: #f1f6f3; transition: background-color 340ms ease, border-color 340ms ease; }
+.ae-pcard-label { display: flex; margin: 0 0 5px !important; align-items: center; gap: 7px; color: var(--ae-green) !important; font-size: .64rem; font-weight: 800; letter-spacing: .13em; line-height: 1.4 !important; text-transform: uppercase; }
+.ae-pcard-label .fa-check { font-size: .6rem; }
+.ae-pcard-arrow { margin-left: auto; font-size: .62rem; opacity: .55; transition: transform 320ms cubic-bezier(.22, 1, .36, 1), opacity 320ms ease; }
+.ae-pcard-solution p:last-child { margin: 0 !important; color: var(--ae-ink) !important; font-size: .86rem; font-weight: 500; line-height: 1.55 !important; }
+
+/* Featured cards (first and fifth): stronger panel, gold accent. */
+.ae-pcard--feature article { padding: 28px 26px 22px; border-color: rgba(42, 93, 74, .2); background: #fff; box-shadow: 0 22px 44px -32px rgba(12, 26, 36, .35); }
+.ae-pcard--feature article::before { position: absolute; top: 0; right: 26px; left: 26px; height: 2px; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, var(--ae-green), var(--ae-gold)); content: ""; }
+.ae-pcard--feature .ae-pcard-icon { width: 50px; height: 50px; border-color: var(--ae-green); background: var(--ae-green); color: #fff; font-size: 1.05rem; }
+.ae-pcard--feature h3 { font-size: clamp(1.4rem, 1.9vw, 1.6rem); }
+.ae-pcard--feature .ae-pcard-solution { border-color: transparent; background: linear-gradient(150deg, #1f4a3a, #163629); }
+.ae-pcard--feature .ae-pcard-label { color: #e4bd7b !important; }
+.ae-pcard--feature .ae-pcard-solution p:last-child { color: #eef4f0 !important; }
+
+/* Hover (desktop pointers): lift, border highlight, icon nudge, solution emphasis. */
+.ae-pcard article:hover { border-color: rgba(42, 93, 74, .32); box-shadow: 0 26px 50px -30px rgba(12, 26, 36, .38); transform: translateY(-5px); }
+.ae-pcard article:hover .ae-pcard-icon { transform: translateY(-2px) scale(1.05); }
+.ae-pcard:not(.ae-pcard--feature) article:hover .ae-pcard-icon { background: var(--ae-green); color: #fff; }
+.ae-pcard:not(.ae-pcard--feature) article:hover .ae-pcard-solution { border-color: rgba(42, 93, 74, .22); background: #e7f1eb; }
+.ae-pcard--feature article:hover .ae-pcard-solution { background: linear-gradient(150deg, #23553f, #18392c); }
+.ae-pcard article:hover .ae-pcard-arrow { opacity: 1; transform: translateX(4px); }
+
+/* Concluding call to action */
+.ae-pcta { display: grid; margin-top: 8px; justify-items: center; gap: 14px; text-align: center; }
+.ae-pcta p { margin: 0 !important; color: var(--ae-navy) !important; font-family: var(--ae-serif); font-size: 1.15rem; font-style: italic; }
+.ae-pcta-btn { display: inline-flex; min-height: 54px; padding: 0 28px; align-items: center; gap: 12px; border-radius: 999px; background: var(--ae-green); color: #fff !important; font-size: .88rem; font-weight: 800; text-decoration: none; box-shadow: 0 16px 30px -18px rgba(42, 93, 74, .85); transition: background-color 300ms ease, box-shadow 300ms ease; }
+.ae-pcta-btn i { font-size: .8rem; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+.ae-pcta-btn:hover, .ae-pcta-btn:focus-visible { background: var(--ae-green-dark); box-shadow: 0 20px 36px -18px rgba(42, 93, 74, .9); }
+.ae-pcta-btn:hover i, .ae-pcta-btn:focus-visible i { transform: translateX(4px); }
+.ae-pcta-btn:focus-visible { outline: 2px solid var(--ae-gold); outline-offset: 4px; }
+
+/* Waterfall entrance (once). Cards cascade 130ms apart; the rail lights in step; CTA follows. */
+html.ae-motion .ae-pflow:not(.is-in) .ae-pcard:not(.is-in), html.ae-motion .ae-pflow:not(.is-in) .ae-pcta:not(.is-in) { opacity: 0; }
+html.ae-motion .ae-pflow.is-in .ae-pcard, html.ae-motion .ae-pcard.is-in { animation: ae-pcard-in 820ms cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 130ms); }
+html.ae-motion .ae-pflow.is-in .ae-pcta, html.ae-motion .ae-pcta.is-in { animation: ae-pcard-in 700ms cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: 950ms; }
+html.ae-motion .ae-pflow:not(.is-in) .ae-prail::after { transform: scaleX(0); }
+html.ae-motion .ae-pflow.is-in .ae-prail::after { transition: transform 900ms cubic-bezier(.22, 1, .36, 1); }
+html.ae-motion .ae-pflow:not(.is-in) .ae-prail li span { background: #fdfcfa; }
+html.ae-motion .ae-pflow.is-in .ae-prail li span { transition: background-color 300ms ease; transition-delay: calc(var(--i, 0) * 130ms + 200ms); }
+@keyframes ae-pcard-in { 0% { opacity: 0; transform: translate3d(0, 32px, 0) scale(.97); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
+/* Tablet: two staggered columns. */
+@media (max-width: 1100px) {
+  .ae-pgrid { padding-bottom: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .ae-pcard:nth-child(3n + 2), .ae-pcard:nth-child(3n) { translate: none; }
+  .ae-pcard:nth-child(2n) { translate: 0 48px; }
+}
+@media (max-width: 900px) {
+  .ae-problem-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+/* Phones: a single column in story order, each card revealed as it arrives. */
+@media (max-width: 680px) {
+  .ae-problem-head { margin-bottom: 30px; }
+  .ae-prail { display: none; }
+  .ae-pgrid { padding-bottom: 0; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ae-pcard:nth-child(2n) { translate: none; }
+  .ae-pcard article, .ae-pcard--feature article { padding: 22px 20px 18px; }
+  .ae-pcta { margin-top: 30px; }
+  .ae-pcta-btn { width: 100%; justify-content: center; }
+  html.ae-motion .ae-pcard.is-in, html.ae-motion .ae-pcta.is-in { animation-delay: 0ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ae-pcard article, .ae-pcard-icon, .ae-pcard-solution, .ae-pcard-arrow, .ae-pcta-btn, .ae-pcta-btn i { transition: none; }
+  html.ae-motion .ae-pflow:not(.is-in) .ae-pcard:not(.is-in), html.ae-motion .ae-pflow:not(.is-in) .ae-pcta:not(.is-in) { opacity: 1; }
+  html.ae-motion .ae-pflow .ae-pcard, html.ae-motion .ae-pcard.is-in, html.ae-motion .ae-pflow .ae-pcta, html.ae-motion .ae-pcta.is-in { animation: none; }
+  html.ae-motion .ae-pflow:not(.is-in) .ae-prail::after { transform: none; }
+  html.ae-motion .ae-pflow:not(.is-in) .ae-prail li span { background: var(--ae-green); }
+  html.ae-motion .ae-problem-head:not(.is-in) .ae-problem-mark { background-size: 100% 2px; }
+  .ae-pcard article:hover, .ae-pcard article:hover .ae-pcard-icon, .ae-pcard article:hover .ae-pcard-arrow { transform: none; }
+}

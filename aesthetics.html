@@ -84,56 +84,117 @@
 
     <section class="ae-section ae-problem" aria-labelledby="problem-title">
       <div class="container">
-        <div class="ae-section-heading ae-section-heading--split" data-ae-reveal>
-          <div>
+        <div class="ae-problem-head" data-ae-reveal>
+          <div class="ae-problem-titles">
             <p class="ae-eyebrow">The hidden cost of missed opportunities</p>
             <h2 id="problem-title">Your Next Patient May Already Be Interested.</h2>
+            <p class="ae-problem-sub">You're just losing them <span class="ae-problem-mark">along the way.</span></p>
           </div>
-          <div>
-            <p class="ae-lead">You're just losing them along the way.</p>
-            <p>Potential customers discover your clinic, browse your treatments, and ask questions every day. But attention doesn't automatically turn into revenue. Without the right systems, valuable opportunities disappear between the first click and the final booking.</p>
-          </div>
+          <p class="ae-problem-intro">Potential customers discover your clinic, browse your treatments, and ask questions every day. But attention doesn't automatically turn into revenue. Without the right systems, valuable opportunities disappear between the first click and the final booking.</p>
         </div>
 
-        <div class="ae-problem-grid">
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></span><span class="ae-card-number">01</span></div>
-            <h3>Clicks, Not Customers</h3>
-            <p>Ad traffic means little when visitors never become paying patients.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Treatment-focused campaigns built to attract qualified inquiries.</p></div>
-          </article>
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><span class="ae-card-number">02</span></div>
-            <h3>Slow Lead Responses</h3>
-            <p>Delayed responses give potential patients time to choose another clinic.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Automated responses and structured lead follow-ups.</p></div>
-          </article>
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-regular fa-window-restore" aria-hidden="true"></i></span><span class="ae-card-number">03</span></div>
-            <h3>Low Website Conversions</h3>
-            <p>Confusing websites and weak CTAs prevent visitors from booking.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Conversion-focused websites designed around patient bookings.</p></div>
-          </article>
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></span><span class="ae-card-number">04</span></div>
-            <h3>Appointment No-Shows</h3>
-            <p>Booked appointments don’t always become completed visits.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Automated confirmations, reminders, and follow-ups.</p></div>
-          </article>
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span><span class="ae-card-number">05</span></div>
-            <h3>Low Patient Retention</h3>
-            <p>One-time visits limit sustainable clinic growth.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Patient retention and reactivation campaigns.</p></div>
-          </article>
-          <article class="ae-problem-card" data-ae-reveal>
-            <div class="ae-problem-top"><span class="ae-problem-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><span class="ae-card-number">06</span></div>
-            <h3>Unclear Marketing Results</h3>
-            <p>Clicks and impressions don’t reveal actual business growth.</p>
-            <div class="ae-problem-solution"><strong><i class="fa-solid fa-check" aria-hidden="true"></i> Our solution</strong><p>Transparent reporting on leads, bookings, and customer acquisition.</p></div>
-          </article>
+        <div class="ae-pflow" id="ae-pflow">
+          <ol class="ae-prail" aria-label="Where the patient journey breaks down">
+            <li style="--i:0"><span aria-hidden="true"></span>Discovery</li>
+            <li style="--i:1"><span aria-hidden="true"></span>Inquiry</li>
+            <li style="--i:2"><span aria-hidden="true"></span>Conversion</li>
+            <li style="--i:3"><span aria-hidden="true"></span>Appointment</li>
+            <li style="--i:4"><span aria-hidden="true"></span>Retention</li>
+            <li style="--i:5"><span aria-hidden="true"></span>Growth</li>
+          </ol>
+
+          <ol class="ae-pgrid">
+            <li class="ae-pcard ae-pcard--feature" style="--i:0">
+              <article aria-labelledby="ae-pcard-1">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>01</b> Discovery</span>
+                </div>
+                <h3 id="ae-pcard-1">Clicks, Not Customers</h3>
+                <p class="ae-pcard-problem">Ad traffic means little when visitors never become paying patients.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Treatment-focused campaigns built to attract qualified inquiries.</p>
+                </div>
+              </article>
+            </li>
+            <li class="ae-pcard" style="--i:1">
+              <article aria-labelledby="ae-pcard-2">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>02</b> Inquiry</span>
+                </div>
+                <h3 id="ae-pcard-2">Slow Lead Responses</h3>
+                <p class="ae-pcard-problem">Delayed responses give potential patients time to choose another clinic.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Automated responses and structured lead follow-ups.</p>
+                </div>
+              </article>
+            </li>
+            <li class="ae-pcard" style="--i:2">
+              <article aria-labelledby="ae-pcard-3">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-regular fa-window-restore" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>03</b> Conversion</span>
+                </div>
+                <h3 id="ae-pcard-3">Low Website Conversions</h3>
+                <p class="ae-pcard-problem">Confusing websites and weak CTAs prevent visitors from booking.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Conversion-focused websites designed around patient bookings.</p>
+                </div>
+              </article>
+            </li>
+            <li class="ae-pcard" style="--i:3">
+              <article aria-labelledby="ae-pcard-4">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>04</b> Appointment</span>
+                </div>
+                <h3 id="ae-pcard-4">Appointment No-Shows</h3>
+                <p class="ae-pcard-problem">Booked appointments don’t always become completed visits.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Automated confirmations, reminders, and follow-ups.</p>
+                </div>
+              </article>
+            </li>
+            <li class="ae-pcard ae-pcard--feature" style="--i:4">
+              <article aria-labelledby="ae-pcard-5">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>05</b> Retention</span>
+                </div>
+                <h3 id="ae-pcard-5">Low Patient Retention</h3>
+                <p class="ae-pcard-problem">One-time visits limit sustainable clinic growth.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Patient retention and reactivation campaigns.</p>
+                </div>
+              </article>
+            </li>
+            <li class="ae-pcard" style="--i:5">
+              <article aria-labelledby="ae-pcard-6">
+                <div class="ae-pcard-top">
+                  <span class="ae-pcard-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+                  <span class="ae-pcard-stage"><b>06</b> Growth</span>
+                </div>
+                <h3 id="ae-pcard-6">Unclear Marketing Results</h3>
+                <p class="ae-pcard-problem">Clicks and impressions don’t reveal actual business growth.</p>
+                <div class="ae-pcard-solution">
+                  <p class="ae-pcard-label"><i class="fa-solid fa-check" aria-hidden="true"></i> SmartHive solution <i class="ae-pcard-arrow fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                  <p>Transparent reporting on leads, bookings, and customer acquisition.</p>
+                </div>
+              </article>
+            </li>
+          </ol>
+
+          <div class="ae-pcta">
+            <p>Six gaps. One connected system to close them.</p>
+            <a class="ae-pcta-btn" data-ae-cta="problem-audit" href="/contact?source=aesthetics#contact-form">Find Out Where You're Losing Patients <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
-        <div class="ae-center-action" data-ae-reveal><a class="ae-button ae-button--outline" data-ae-cta="problem-audit" href="/contact?source=aesthetics#contact-form">Find Out Where You're Losing Patients <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 

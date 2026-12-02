@@ -323,3 +323,29 @@
     else if (!entry.isIntersecting) { pause(); rewind(); }
   }), { threshold: [0, 0.4] }).observe(stage);
 })();
+
+// Growth problems: waterfall entrance, once per visit. One trigger for the grid on
+// tablet/desktop; on phones each card (and the CTA) is revealed as it arrives.
+(() => {
+  const flow = document.getElementById('ae-pflow');
+  if (!flow) return;
+  const motion = document.documentElement.classList.contains('ae-motion');
+  if (!motion || !('IntersectionObserver' in window)) { flow.classList.add('is-in'); return; }
+  if (window.matchMedia('(max-width: 680px)').matches) {
+    const items = [...flow.querySelectorAll('.ae-pcard, .ae-pcta')];
+    const each = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      each.unobserve(entry.target);
+      if (items.every(item => item.classList.contains('is-in'))) each.disconnect();
+    }), { threshold: 0.15 });
+    items.forEach(item => each.observe(item));
+  } else {
+    const once = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      flow.classList.add('is-in');
+      once.disconnect();
+    }, { threshold: 0.12 });
+    once.observe(flow);
+  }
+})();
