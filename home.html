@@ -20,9 +20,11 @@
   <meta name="twitter:title" content="Med Spa Marketing Agency | Patient Growth Systems | SmartHive">
   <meta name="twitter:description" content="Med spa marketing built around the complete patient journey, from local search to the return visit.">
   <meta name="theme-color" content="#0c1a24">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Med Spa Marketing Agency | Patient Growth Systems | SmartHive</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=20261008-3">
-  <link rel="apple-touch-icon" href="assets/smarthive-brand-mark.png?v=20261008-3">
+  <link rel="icon" href="/favicon.ico?v=20261203" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=20261008-3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261203">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://smarthivemarketing.com/#organization","name":"SmartHive Marketing","url":"https://smarthivemarketing.com/","logo":{"@type":"ImageObject","url":"https://smarthivemarketing.com/assets/smarthive-brand-mark.png","width":654,"height":654},"description":"Med spa marketing agency building connected patient growth systems across local search, lead conversion, booking, retention and reactivation.","knowsAbout":["Med spa marketing","Medical spa SEO","Patient acquisition","Lead conversion","Speed-to-lead","Booking automation","Patient retention","Patient reactivation","CRM automation"]},{"@type":"WebSite","@id":"https://smarthivemarketing.com/#website","url":"https://smarthivemarketing.com/","name":"SmartHive Marketing","description":"Connected patient growth systems for med spas and aesthetics practices.","publisher":{"@id":"https://smarthivemarketing.com/#organization"},"inLanguage":"en"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -942,6 +944,7 @@
   <link rel="stylesheet" href="typography.css">
   <link rel="stylesheet" href="site-shell.css">
   <link rel="stylesheet" href="home-refinements.css">
+  <link rel="stylesheet" href="home-redesign.css">
 </head>
 <body>
   <div id="smarthive-landing">
@@ -1021,18 +1024,19 @@
   <!-- Canonical Mobile Navigation Drawer & Backdrop -->
   
   <main>
+    <!-- 1. HERO -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">Patient growth systems for med spas</p>
-          <h1>Build a Patient Growth System, <span class="heading-accent">Not Just More Traffic.</span></h1>
-          <p class="lead">SmartHive connects the journey from patient discovery through booking, treatment, and return—so growth is built around the whole practice, not one marketing channel.</p>
-          <div class="hero-actions">
-            <a class="button secondary" href="grow.html">See How We Grow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div class="hero-copy hm-hero-copy">
+          <p class="eyebrow hm-in" style="--i:0">Patient growth systems for med spas</p>
+          <h1 class="hm-in" style="--i:1">Build a Patient Growth System, <span class="heading-accent">Not Just More Traffic.</span></h1>
+          <p class="lead hm-in" style="--i:2">We connect discovery, booking, treatment and return, so your practice grows as one system instead of one channel.</p>
+          <div class="hero-actions hm-in" style="--i:3">
+            <a class="button hm-btn-primary" href="/contact?source=growth-audit-cta#contact-form">Book a Free Audit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button secondary" href="/how-we-grow">See How We Grow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <p class="hero-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Built for med spas and aesthetic practices</p>
         </div>
-        <div class="hero-visual" data-reveal>
+        <div class="hero-visual hm-in hm-in--visual" style="--i:2">
           <div class="hero-photo home-hero-carousel" data-home-carousel aria-roledescription="carousel" aria-label="Med spa photography">
             <!-- Slide 1: Pexels / Gustavo Fring. Slides 2 and 3: Unsplash. -->
             <div class="home-hero-carousel__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
@@ -1056,131 +1060,130 @@
       </div>
     </section>
 
-    <section class="context" aria-labelledby="context-title">
-      <div class="container context-grid" data-reveal>
-        <div class="context-copy">
-          <h2 id="context-title">Growth does not happen at one touchpoint.</h2>
-          <p>Patients move through discovery, evaluation, booking, treatment, and return. SmartHive connects those moments instead of optimizing each one in isolation.</p>
+    <!-- 2. CORE SYSTEM -->
+    <section class="section system hm-system" id="how-it-works">
+      <div class="container">
+        <div class="hm-head hm-head--center" data-reveal>
+          <p class="eyebrow">How SmartHive works</p>
+          <h2>Six stages. <span class="heading-accent">One connected growth journey.</span></h2>
+          <p class="lead">Each stage has one job, and every stage strengthens the next.</p>
         </div>
-        <div class="context-points point-hover" aria-label="Areas of patient growth">
-          <div class="context-point"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><strong>Acquisition</strong><span class="context-point-desc">Get found by the right patients.</span></div>
-          <div class="context-point"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>Patient experience</strong><span class="context-point-desc">Build a better patient experience.</span></div>
-          <div class="context-point"><i class="fa-solid fa-rotate" aria-hidden="true"></i><strong>Retention</strong><span class="context-point-desc">Turn appointments into relationships.</span></div>
+        <ol class="hm-stages" data-reveal>
+          <li class="hm-stage" style="--d:0"><span class="hm-stage__dot"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="hm-stage__card"><small>01</small><h3>Acquire</h3><p>Get found by the right patients.</p></div></li>
+          <li class="hm-stage" style="--d:1"><span class="hm-stage__dot"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span><div class="hm-stage__card"><small>02</small><h3>Convert</h3><p>Turn attention into inquiry.</p></div></li>
+          <li class="hm-stage" style="--d:2"><span class="hm-stage__dot"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><div class="hm-stage__card"><small>03</small><h3>Book</h3><p>Turn inquiries into appointments.</p></div></li>
+          <li class="hm-stage" style="--d:3"><span class="hm-stage__dot"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span><div class="hm-stage__card"><small>04</small><h3>Treat</h3><p>Deliver a better patient experience.</p></div></li>
+          <li class="hm-stage" style="--d:4"><span class="hm-stage__dot"><i class="fa-solid fa-gem" aria-hidden="true"></i></span><div class="hm-stage__card"><small>05</small><h3>Retain</h3><p>Turn appointments into relationships.</p></div></li>
+          <li class="hm-stage" style="--d:5"><span class="hm-stage__dot"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span><div class="hm-stage__card"><small>06</small><h3>Reactivate</h3><p>Reconnect lost momentum.</p></div></li>
+        </ol>
+        <div class="hm-system__foot" data-reveal>
+          <p><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><b>Across every stage:</b> measure, find the bottleneck, optimize.</span></p>
+          <a class="hm-link hm-link--light" href="/how-we-grow">Explore How We Grow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
-    <section class="section problem" id="growth-problems">
-      <div class="container problem-grid">
-        <div class="problem-copy" data-reveal>
+    <!-- 3. PROBLEM / OPPORTUNITY -->
+    <section class="section problem hm-problem" id="growth-problems">
+      <div class="container hm-problem__grid">
+        <div class="hm-problem__copy" data-reveal>
           <p class="eyebrow">The growth problem</p>
-          <h2>Growth Usually Leaks Between the Click <span class="heading-accent">and the Return Visit.</span></h2>
-          <p class="lead">A practice can generate demand and still lose momentum through weak conversion, slow follow-up, booking friction, or missed retention opportunities.</p>
+          <h2>Growth leaks between the click <span class="heading-accent">and the return visit.</span></h2>
+          <p class="lead">Demand alone isn't growth. Momentum is lost at four common points:</p>
+          <ul class="hm-leaks">
+            <li class="hm-leak" data-reveal style="--d:0"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span><strong>Weak conversion</strong>Visitors leave without inquiring.</span></li>
+            <li class="hm-leak" data-reveal style="--d:1"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span><strong>Slow follow-up</strong>Inquiries go cold before a reply.</span></li>
+            <li class="hm-leak" data-reveal style="--d:2"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i><span><strong>Booking friction</strong>Interest stalls before the consult.</span></li>
+            <li class="hm-leak" data-reveal style="--d:3"><i class="fa-solid fa-user-clock" aria-hidden="true"></i><span><strong>Missed retention</strong>Patients don't come back.</span></li>
+          </ul>
+          <a class="hm-link" href="/growth-leaks">See the full growth-leak teardown <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <figure class="leak-funnel" data-reveal role="img" aria-label="A funnel narrowing from traffic to inquiry, booking, treatment and return, with patients leaking out between each stage">
+        <figure class="leak-funnel hm-funnel" data-reveal role="img" aria-label="A funnel narrowing from traffic to inquiry, booking, treatment and return, with patients leaking out between each stage">
           <svg viewBox="0 0 640 252" aria-hidden="true" focusable="false"><g><rect x="20" y="0" width="600" height="40" rx="20" fill="#f2eee6" stroke="#e5dfd4"/><text x="320" y="25" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2" fill="#0c1a24">TRAFFIC</text><rect x="65" y="52" width="510" height="40" rx="20" fill="#e9f3ee"/><text x="320" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2" fill="#0c1a24">INQUIRY</text><rect x="110" y="104" width="420" height="40" rx="20" fill="#cfe3d8"/><text x="320" y="129" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2" fill="#0c1a24">BOOKING</text><rect x="155" y="156" width="330" height="40" rx="20" fill="#9fc4b2"/><text x="320" y="181" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2" fill="#0c1a24">TREATMENT</text><rect x="200" y="208" width="240" height="40" rx="20" fill="#2a5d4a"/><text x="320" y="233" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2" fill="#ffffff">RETURN</text></g><g><path class="leak-drop" d="M596 41 C601 47, 601 52, 596 52 C591 52, 591 47, 596 41 Z" fill="#c98a2c"/><path class="leak-drop" d="M89 93 C94 99, 94 104, 89 104 C84 104, 84 99, 89 93 Z" fill="#c98a2c"/><path class="leak-drop" d="M506 145 C511 151, 511 156, 506 156 C501 156, 501 151, 506 145 Z" fill="#c98a2c"/><path class="leak-drop" d="M179 197 C184 203, 184 208, 179 208 C174 208, 174 203, 179 197 Z" fill="#c98a2c"/></g></svg>
-          <figcaption>Where momentum leaks between stages</figcaption>
+          <figcaption><span class="hm-funnel__tag">The opportunity</span>Fix the biggest leak first, and every stage after it benefits.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section system" id="how-it-works">
+    <!-- 4. SERVICES / SOLUTIONS -->
+    <section class="section capabilities hm-services" id="capabilities">
       <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">The SmartHive patient growth system</p>
-          <h2>Six stages. <span class="heading-accent">One connected growth journey.</span></h2>
-          <p class="lead">Each stage has one clear job—and every stage strengthens the next.</p>
-        </div>
-        <div class="stages point-hover">
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><div><small>01</small><h3>Acquire</h3></div><p>Get found by the right patients.</p></article>
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></div><div><small>02</small><h3>Convert</h3></div><p>Turn attention into inquiry.</p></article>
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div><div><small>03</small><h3>Book</h3></div><p>Turn inquiries into appointments.</p></article>
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div><div><small>04</small><h3>Treat</h3></div><p>Build a better patient experience.</p></article>
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div><div><small>05</small><h3>Retain</h3></div><p>Turn appointments into relationships.</p></article>
-          <article class="stage" data-reveal><div class="stage-icon"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></div><div><small>06</small><h3>Reactivate</h3></div><p>Reconnect lost momentum.</p></article>
-        </div>
-        <div class="continuous" data-reveal>
-          <span><b>Continuous across every stage</b> &nbsp; Measure performance &bull; Identify bottlenecks &bull; Optimize the journey</span>
-          <a class="system-link" href="grow.html">Explore How We Grow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section capabilities" id="capabilities">
-      <div class="container">
-        <div class="capabilities-head" data-reveal>
-          <div class="section-heading">
-            <p class="eyebrow">What we actually build</p>
-            <h2>Strategy becomes useful <span class="heading-accent">when it becomes a system.</span></h2>
+        <div class="hm-head hm-head--split" data-reveal>
+          <div>
+            <p class="eyebrow">What we build</p>
+            <h2>Three systems. <span class="heading-accent">One growth engine.</span></h2>
           </div>
-          <p class="capabilities-intro">SmartHive turns patient-journey insight into focused demand, conversion, booking, retention, and recovery infrastructure.</p>
+          <p class="hm-head__aside">Focused infrastructure for demand, conversion and retention, built around your patient journey.</p>
         </div>
-        <div class="capability-grid">
-          <article class="capability" data-reveal>
-            <div class="capability-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></div>
-            <small>01 / Create demand</small>
+        <div class="hm-cards">
+          <a class="hm-card" href="/how-we-grow#pillar-01" data-reveal style="--d:0">
+            <span class="hm-card__icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span>
+            <small>01 · Create demand</small>
             <h3>Demand systems</h3>
-            <p>Build visibility around the treatments and patient concerns that create qualified demand.</p>
-            <ul class="capability-list point-hover"><li>Local SEO</li><li>Google Ads</li><li>Meta Campaigns</li><li>Treatment Landing Pages</li></ul>
-          </article>
-          <article class="capability" data-reveal>
-            <div class="capability-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
-            <small>02 / Reduce friction</small>
+            <p>Visibility around the treatments and concerns that bring qualified patients.</p>
+            <ul class="hm-pills"><li>Local SEO</li><li>Google Ads</li><li>Meta</li><li>Landing pages</li></ul>
+            <span class="hm-card__more">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="hm-card hm-card--feature" href="/how-we-grow#pillar-02" data-reveal style="--d:1">
+            <span class="hm-card__icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+            <small>02 · Reduce friction</small>
             <h3>Conversion + booking</h3>
-            <p>Make the path from interest to scheduled consultation faster, clearer, and easier to act on.</p>
-            <ul class="capability-list point-hover"><li>Conversion UX</li><li>Lead Capture</li><li>Speed-to-Lead</li><li>CRM + SMS</li><li>Booking Automation</li></ul>
-          </article>
-          <article class="capability" data-reveal>
-            <div class="capability-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
-            <small>03 / Compound value</small>
+            <p>A faster, clearer path from interest to a scheduled consultation.</p>
+            <ul class="hm-pills"><li>Conversion UX</li><li>Speed-to-lead</li><li>CRM + SMS</li><li>Booking automation</li></ul>
+            <span class="hm-card__more">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="hm-card" href="/how-we-grow#pillar-06" data-reveal style="--d:2">
+            <span class="hm-card__icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span>
+            <small>03 · Compound value</small>
             <h3>Retention + recovery</h3>
-            <p>Support the next visit, strengthen patient relationships, and reconnect dormant opportunity.</p>
-            <ul class="capability-list point-hover"><li>Rebooking</li><li>Membership</li><li>Reviews</li><li>Referrals</li><li>Reactivation</li></ul>
-          </article>
+            <p>More return visits, stronger relationships and reactivated patients.</p>
+            <ul class="hm-pills"><li>Rebooking</li><li>Membership</li><li>Reviews</li><li>Reactivation</li></ul>
+            <span class="hm-card__more">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="section why">
-      <div class="container why-grid">
-        <div class="why-intro" data-reveal>
+    <!-- 5. WHY SMARTHIVE -->
+    <section class="section why hm-why">
+      <div class="container">
+        <div class="hm-head" data-reveal>
           <p class="eyebrow">Why SmartHive</p>
           <h2>Built around how med-spa growth <span class="heading-accent">actually happens.</span></h2>
-          <p class="lead">The strategy starts with the patient journey and focuses effort where momentum is being lost.</p>
         </div>
-        <div class="differences point-hover">
-          <article class="difference" data-reveal><span class="difference-number">01</span><div><h3>Full-journey thinking</h3><p>We look beyond traffic to understand what happens through inquiry, booking, treatment, and return.</p></div></article>
-          <article class="difference" data-reveal><span class="difference-number">02</span><div><h3>Med-spa-specific systems</h3><p>The journey reflects how aesthetic patients discover, evaluate, book, experience care, and decide to return.</p></div></article>
-          <article class="difference" data-reveal><span class="difference-number">03</span><div><h3>Bottleneck-first optimization</h3><p>We prioritize the point with the greatest opportunity instead of adding tactics that create more noise.</p></div></article>
+        <div class="hm-why__grid">
+          <article class="hm-diff" data-reveal style="--d:0"><span class="hm-diff__num">01</span><i class="fa-solid fa-diagram-project hm-diff__icon" aria-hidden="true"></i><h3>Full-journey thinking</h3><p>We look past traffic to inquiry, booking, treatment and return.</p></article>
+          <article class="hm-diff" data-reveal style="--d:1"><span class="hm-diff__num">02</span><i class="fa-solid fa-spa hm-diff__icon" aria-hidden="true"></i><h3>Med-spa-specific systems</h3><p>Shaped by how aesthetic patients evaluate, book and decide to return.</p></article>
+          <article class="hm-diff" data-reveal style="--d:2"><span class="hm-diff__num">03</span><i class="fa-solid fa-bullseye hm-diff__icon" aria-hidden="true"></i><h3>Bottleneck-first optimization</h3><p>We fix the point with the most opportunity, not add more noise.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section proof" id="proof">
+    <!-- 6. PROOF / CASE STUDY HIGHLIGHT -->
+    <section class="section proof hm-proof" id="proof">
       <span id="sample-audit" aria-hidden="true"></span>
-      <div class="container proof-grid">
-        <figure class="proof-photo image-hover" data-reveal>
-          <!-- Image source: Pexels / Ivan S -->
-          <img src="https://images.pexels.com/photos/5659055/pexels-photo-5659055.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=1500&amp;fit=crop" alt="Aesthetic specialist providing a professional facial skin treatment" width="1200" height="1500" loading="lazy" decoding="async">
-          <figcaption>From underused capacity to a focused patient-growth system</figcaption>
-        </figure>
-        <div class="proof-copy" data-reveal>
-          <p class="eyebrow">A focused growth story</p>
-          <div class="case-meta"><span>Independent boutique med spa</span><span>One location</span></div>
-          <h2>Finding the opportunity behind an <span class="heading-accent">underused treatment device.</span></h2>
-          <dl class="case-flow point-hover">
-            <div class="case-row"><dt>Challenge</dt><dd>Six months after launch, a $140,000 RF microneedling device was running at 22% of its capacity.</dd></div>
-            <div class="case-row"><dt>Diagnosis</dt><dd>The website led with the device brand instead of the patient’s concerns, and the existing patient database had never been segmented.</dd></div>
-            <div class="case-row"><dt>System</dt><dd>Condition-focused landing pages were paired with a 14-day reactivation campaign sent to 920 past patients.</dd></div>
-          </dl>
-          <div class="result-callout result-bar">
-            <div class="result-stats">
-              <div class="result-stat"><b>34</b><span>treatment packages sold</span></div>
-              <div class="result-stat"><b>45</b><span>days to sell them</span></div>
+      <div class="container">
+        <article class="hm-case" data-reveal>
+          <figure class="hm-case__photo">
+            <!-- Image source: Pexels / Ivan S -->
+            <img src="https://images.pexels.com/photos/5659055/pexels-photo-5659055.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=1500&amp;fit=crop" alt="Aesthetic specialist providing a professional facial skin treatment" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="hm-case__body">
+            <p class="eyebrow">Case study highlight</p>
+            <h2>Finding the opportunity behind <span class="heading-accent">an underused device.</span></h2>
+            <ol class="hm-case__steps">
+              <li><b>Challenge</b><span>A $140,000 RF microneedling device ran at 22% capacity six months after launch.</span></li>
+              <li><b>Diagnosis</b><span>The site led with the device brand, not patient concerns; past patients were never segmented.</span></li>
+              <li><b>System</b><span>Condition-focused landing pages plus a 14-day reactivation campaign to 920 past patients.</span></li>
+            </ol>
+            <div class="hm-case__stats">
+              <div class="hm-stat"><b data-count="34">34</b><span>treatment packages sold</span></div>
+              <div class="hm-stat"><b data-count="45">45</b><span>days to sell them</span></div>
+              <p class="hm-case__note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>No additional paid media spend.</p>
             </div>
-            <p class="result-note">Achieved with no additional paid media spend.</p>
+            <a class="hm-link" href="/case-studies">View case studies <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -1390,6 +1393,31 @@
         revealItems.forEach(item => observer.observe(item));
       } else {
         revealItems.forEach(item => item.classList.add('visible', 'revealed'));
+      }
+
+      // Case-study stats count up once when they come into view.
+      // The final numbers are in the HTML, so no-JS and reduced-motion users see them as-is.
+      const counters = document.querySelectorAll('[data-count]');
+      if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const countObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(entry.target);
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10);
+            if (!Number.isFinite(target)) return;
+            const start = performance.now();
+            const duration = 1400;
+            const tick = now => {
+              const t = Math.min((now - start) / duration, 1);
+              el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+              if (t < 1) requestAnimationFrame(tick);
+            };
+            el.textContent = '0';
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(el => countObserver.observe(el));
       }
     })();
   </script>
