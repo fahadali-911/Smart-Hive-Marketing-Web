@@ -5,8 +5,9 @@
   "description": "SmartHive Marketing production website",
   "scripts": {
     "dev": "node preview-server.js",
-    "check": "node --check contact.js && node --check firebase-contact.js && node --check aesthetics.js && node --check audit-modal.js && node --check preview-server.js && node --check blogs/blog.js && node --check blogs/blog-content.js && node --check blogs/blog-preview.js && node --check home-hero-carousel.js && node --check scripts/build-shared.js && node scripts/build-shared.js --check",
-    "build:shared": "node scripts/build-shared.js"
+    "check": "node --check contact.js && node --check smarthive-forms.js && node --check aesthetics.js && node --check audit-modal.js && node --check preview-server.js && node --check blogs/blog.js && node --check blogs/blog-content.js && node --check blogs/blog-preview.js && node --check home-hero-carousel.js && node --check scripts/build-shared.js && node --check form-config-check.js && node --check form-config.example.js && node --check scripts/write-form-config.js && node scripts/build-shared.js --check",
+    "build:shared": "node scripts/build-shared.js",
+    "config:form": "node scripts/write-form-config.js"
   },
   "engines": {
     "node": ">=20"

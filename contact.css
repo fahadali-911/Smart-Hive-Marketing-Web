@@ -208,3 +208,13 @@ textarea.contact-control { min-height: 132px; resize: vertical; }
 .contact-direct .sh-email-link { color: #2a5d4a; font-size: 1rem; }
 .contact-direct .sh-email-link i { color: #c98a2c; }
 .contact-direct .sh-email-link:hover, .contact-direct .sh-email-link:focus-visible { color: #1e4436; }
+
+/* Security check (Cloudflare Turnstile), honeypot and status states. */
+.contact-turnstile { min-height: 65px; margin: 2px 0 16px; }
+.contact-turnstile:empty { min-height: 0; margin: 0; }
+.contact-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.contact-status[data-state="verifying"], .contact-status[data-state="submitting"], .contact-status[data-state="ready"] { color: #536471; font-weight: 500; }
+.contact-status[data-state="success"] { color: #2a5d4a; }
+.contact-status[data-state="invalid"], .contact-status[data-state="captcha"], .contact-status[data-state="error"], .contact-status[data-state="unavailable"] { color: #a33a32; }
+.contact-status a { color: #2a5d4a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact-noscript { margin: 12px 0 0; color: #a33a32; font-size: .85rem; font-weight: 600; }

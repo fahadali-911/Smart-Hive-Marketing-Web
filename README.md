@@ -52,7 +52,9 @@ A responsive marketing website for **SmartHive Marketing**, focused on helping m
 |-- case-studies-polish.css
 |-- contact.css
 |-- contact.js
-|-- firebase-contact.js
+|-- smarthive-forms.js        # Formspree + Turnstile submission for inquiry forms
+|-- form-config-check.js      # validates form-config.js (git-ignored)
+|-- form-config.example.js    # template for form-config.js
 |-- firebase.json
 |-- firestore.rules
 |-- .firebaserc
@@ -105,19 +107,56 @@ The server opens `home.html` at the root URL and disables browser caching to mak
 3. Deploy. Vercel reads `vercel.json`, serves `home.html` at `/`, exposes the clean route aliases, applies the security headers, and serves the branded `404.html` page for missing routes.
 4. Add the production domain later, then update canonical URLs and sitemap configuration when those systems are ready.
 
-## Firebase contact storage
+## Contact inquiries (Formspree)
 
-The Contact page uses the Firebase browser SDK to save inquiries to the `contactSubmissions` Firestore collection and sends an optional `contact_form_submit` Analytics event. The Firebase web configuration is public client configuration; never add a Firebase service-account key to the frontend.
+The Contact page form (`#contact-form`) is the site's inquiry form: every audit and pricing CTA, including those on `/aesthetics`, leads to it. `smarthive-forms.js` validates it, adds a Cloudflare Turnstile check and POSTs it to Formspree, which archives the submission and emails it. Supabase is no longer used for contact inquiries; existing Supabase data and the blog's Supabase use are unchanged. (`firebase.json`, `firestore.rules` and `.firebaserc` are legacy files no page uses.)
 
-The rules in `firestore.rules` allow validated creates only. Public reads, edits, and deletes are denied. Deploy the rules with the Firebase CLI after logging in:
+- **Fields sent:** name, email (Formspree's reply-to), phone, business, service, message; source, plan, UTM and click IDs when present; `brand` (SmartHive Marketing, or SmartHive Aesthetics when `?source=aesthetics`), `form_name`, `page`, `submitted_at`, `_subject`, the `_gotcha` honeypot and `cf-turnstile-response`.
+- **Success** is shown only when Formspree answers `{ ok: true }`; then one `generate_lead` event (no personal data) is pushed to `dataLayer`.
+- **Where it sends:** only from `smarthivemarketing.com` and `www.smarthivemarketing.com`. On `localhost` it uses Cloudflare's test keys and a mock response, so nothing reaches Formspree; try `?mockform=invalid|captcha|limit|network|malformed|server` and `?mockcaptcha=block|interactive`. Any other host (Vercel previews) shows the form as unavailable with the business email.
+- **Add another form:** give the `<form>` a `data-smarthive-form="name"` attribute, put `<div data-turnstile></div>` above its submit button, and load the three scripts below.
 
-```bash
-firebase login
-firebase use smarthive-marketing
-firebase deploy --only firestore:rules
+## Form configuration (Formspree + Cloudflare Turnstile)
+
+The Formspree endpoint and the Turnstile **Site Key** live in one place so every page (main site and `/aesthetics`) reads the same values.
+
+| File | Purpose | In Git |
+| --- | --- | --- |
+| `form-config.js` | The real values, as a frozen `window.SmartHiveFormConfig` object | **Ignored** (`/form-config.js` in `.gitignore`) |
+| `form-config.example.js` | Same structure with placeholders (`YOUR_FORMSPREE_ENDPOINT`, `YOUR_TURNSTILE_SITE_KEY`) | Tracked |
+| `form-config-check.js` | Validates the values and exposes a read-only `window.SmartHiveForms` (`ok`, `config`, `errors`) | Tracked |
+| `scripts/write-form-config.js` | Generates `form-config.js` from environment variables at deploy time | Tracked |
+
+**Load order on a page with a form** (root-absolute paths, so they work on nested pages too):
+
+```html
+<script src="/form-config.js"></script>
+<script src="/form-config-check.js"></script>
+<!-- then the form / Turnstile script, which must check SmartHiveForms.ok before submitting -->
 ```
 
-Add the deployed Vercel domain under Firebase Console → Authentication → Settings → Authorized domains. Enable Firebase App Check before treating the public form as production traffic.
+When the values are missing, still placeholders, not `https://formspree.io/f/<id>`, or the site key is malformed, `SmartHiveForms.ok` is `false`, `SmartHiveForms.config` is `null`, and only an error code is logged (never the values). Form code must then show a configuration error and never a success message.
+
+**Local setup:** copy `form-config.example.js` to `form-config.js` and replace both placeholders, or run:
+
+```bash
+FORMSPREE_ENDPOINT="https://formspree.io/f/<id>" TURNSTILE_SITE_KEY="<site key>" npm run config:form
+```
+
+**Production (Vercel builds from GitHub):** the ignored file is not in the repository, so `vercel.json` runs `node scripts/write-form-config.js` as the build command (the output directory stays the project root):
+
+1. Vercel → Project → Settings → Environment Variables: add `FORMSPREE_ENDPOINT` and `TURNSTILE_SITE_KEY` for **Production**. Preview values are optional: previews never submit (non-production host).
+2. Deploy. A production build fails if either value is missing or invalid, so the live site can never ship placeholders; a preview build without values deploys with the form shown as unavailable. For manual static hosting, upload `form-config.js` together with the site files.
+
+**Public vs confidential:** the endpoint and Site Key are public frontend identifiers; anyone can see them in the browser. Ignoring the file keeps them out of the repository, and `Object.freeze()` prevents accidental changes at runtime, but neither hides them from visitors. Never put the Turnstile **Secret Key**, Formspree API keys, SMTP or account credentials in this project. The Secret Key belongs only in the Formspree dashboard.
+
+**Verify Git protection:**
+
+```bash
+git check-ignore -v form-config.js        # prints the matching .gitignore rule
+git ls-files -- form-config.js            # prints nothing (not tracked)
+git status --short --ignored              # shows: !! form-config.js
+```
 
 ## External resources
 

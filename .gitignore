@@ -4,3 +4,7 @@ node_modules/
 .env.*
 !.env.example
 npm-debug.log*
+
+# Form integration settings (public frontend identifiers, kept out of the repo).
+# The template form-config.example.js stays tracked. See README "Form configuration".
+/form-config.js

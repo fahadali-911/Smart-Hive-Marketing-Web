@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="typography.css">
   <link rel="stylesheet" href="site-shell.css">
   <link rel="stylesheet" href="contact.css">
+  <noscript><style>#contact-form .contact-submit, #contact-form .contact-turnstile { display: none !important; }</style></noscript>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","url":"https://smarthivemarketing.com/contact","name":"Contact SmartHive","description":"Book a free med spa growth audit with SmartHive.","isPartOf":{"@id":"https://smarthivemarketing.com/#website"},"about":{"@type":"Organization","@id":"https://smarthivemarketing.com/#organization","name":"SmartHive Marketing","url":"https://smarthivemarketing.com/","logo":{"@type":"ImageObject","url":"https://smarthivemarketing.com/assets/smarthive-brand-mark.png","width":654,"height":654},"description":"Med spa marketing agency building connected patient growth systems across local search, lead conversion, booking, retention and reactivation.","knowsAbout":["Med spa marketing","Medical spa SEO","Patient acquisition","Lead conversion","Speed-to-lead","Booking automation","Patient retention","Patient reactivation","CRM automation"]},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smarthivemarketing.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://smarthivemarketing.com/contact"}]}]}</script>
 </head>
 <body>
@@ -180,7 +181,7 @@
 
         <div class="contact-card">
           <div class="contact-card-head"><h2>Tell Us About Your Practice.</h2><p>Required fields are marked with an asterisk.</p><p class="contact-attribution" id="contact-attribution" hidden></p></div>
-          <form id="contact-form" novalidate>
+          <form id="contact-form" method="post" novalidate data-smarthive-form="contact-inquiry" data-field=".contact-field" data-field-error=".contact-error" data-status=".contact-status" data-submit=".contact-submit">
             <input type="hidden" name="source" value="">
             <input type="hidden" name="plan" value="">
             <input type="hidden" name="utm_source" value="">
@@ -190,17 +191,20 @@
             <input type="hidden" name="utm_content" value="">
             <input type="hidden" name="gclid" value="">
             <input type="hidden" name="fbclid" value="">
+            <div class="contact-hp" aria-hidden="true"><label for="contact-website-url">Leave this field empty</label><input type="text" id="contact-website-url" name="_gotcha" tabindex="-1" autocomplete="off"></div>
             <div class="contact-form-grid">
-              <div class="contact-field"><label class="contact-label" for="contact-name">Name *</label><input class="contact-control" id="contact-name" name="name" autocomplete="name" aria-describedby="contact-name-error" required><span class="contact-error" id="contact-name-error" aria-live="polite"></span></div>
-              <div class="contact-field"><label class="contact-label" for="contact-email">Work email *</label><input class="contact-control" id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" required><span class="contact-error" id="contact-email-error" aria-live="polite"></span></div>
-              <div class="contact-field"><label class="contact-label" for="contact-phone">Phone</label><input class="contact-control" id="contact-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-phone-error"><span class="contact-error" id="contact-phone-error" aria-live="polite"></span></div>
-              <div class="contact-field"><label class="contact-label" for="contact-business">Practice or company *</label><input class="contact-control" id="contact-business" name="business" autocomplete="organization" aria-describedby="contact-business-error" required><span class="contact-error" id="contact-business-error" aria-live="polite"></span></div>
+              <div class="contact-field"><label class="contact-label" for="contact-name">Name *</label><input class="contact-control" id="contact-name" name="name" autocomplete="name" maxlength="100" aria-describedby="contact-name-error" required><span class="contact-error" id="contact-name-error" aria-live="polite"></span></div>
+              <div class="contact-field"><label class="contact-label" for="contact-email">Work email *</label><input class="contact-control" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-email-error" required><span class="contact-error" id="contact-email-error" aria-live="polite"></span></div>
+              <div class="contact-field"><label class="contact-label" for="contact-phone">Phone</label><input class="contact-control" id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="contact-phone-error"><span class="contact-error" id="contact-phone-error" aria-live="polite"></span></div>
+              <div class="contact-field"><label class="contact-label" for="contact-business">Practice or company *</label><input class="contact-control" id="contact-business" name="business" autocomplete="organization" maxlength="150" aria-describedby="contact-business-error" required><span class="contact-error" id="contact-business-error" aria-live="polite"></span></div>
               <div class="contact-field contact-field--full"><label class="contact-label" for="contact-service">Primary area of interest *</label><select class="contact-control" id="contact-service" name="service" aria-describedby="contact-service-error" required><option value="">Select an area</option><option>Patient growth diagnostic</option><option>Local search and demand</option><option>Conversion and booking</option><option>Retention and reactivation</option><option>Connected growth system</option><option>Not sure yet</option></select><span class="contact-error" id="contact-service-error" aria-live="polite"></span></div>
-              <div class="contact-field contact-field--full"><label class="contact-label" for="contact-message">What would you like to improve? *</label><textarea class="contact-control" id="contact-message" name="message" aria-describedby="contact-message-error" placeholder="Describe the current challenge, priority, or growth constraint." required></textarea><span class="contact-error" id="contact-message-error" aria-live="polite"></span></div>
+              <div class="contact-field contact-field--full"><label class="contact-label" for="contact-message">What would you like to improve? *</label><textarea class="contact-control" id="contact-message" name="message" maxlength="3000" aria-describedby="contact-message-error" placeholder="Describe the current challenge, priority, or growth constraint." required></textarea><span class="contact-error" id="contact-message-error" aria-live="polite"></span></div>
             </div>
+            <div class="contact-turnstile" data-turnstile></div>
             <button class="contact-submit" type="submit">Send Inquiry <span aria-hidden="true">→</span></button>
             <p class="contact-status" role="status" aria-live="polite"></p>
-            <p class="contact-privacy">Your information is used only to review and respond to your inquiry.</p>
+            <noscript><p class="contact-noscript">This form needs JavaScript to send securely. Please email us directly at <!-- shared:email --><a class="sh-email-link" href="mailto:fawad@smarthivemarketing.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>fawad@<wbr>smarthivemarketing.com</span></a><!-- /shared:email -->.</p></noscript>
+            <p class="contact-privacy">Your information is used only to review and respond to your inquiry. Inquiries are delivered securely through Formspree, and Cloudflare Turnstile checks that the submission comes from a person.</p>
           </form>
         </div>
       </div>
@@ -267,6 +271,8 @@
   </footer>
   <!-- /shared:footer -->
   <script src="contact.js"></script>
-  <script type="module" src="firebase-contact.js"></script>
+  <script src="/form-config.js"></script>
+  <script src="/form-config-check.js"></script>
+  <script src="/smarthive-forms.js"></script>
 </body>
 </html>
