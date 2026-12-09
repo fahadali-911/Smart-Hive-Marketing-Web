@@ -10,7 +10,8 @@
     { "source": "/case-studies/afuri.html", "destination": "/case-studies/afuri", "permanent": true },
     { "source": "/aesthetics.html", "destination": "/aesthetics", "permanent": true },
     { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/blog.html", "destination": "/blog", "permanent": true }
+    { "source": "/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
@@ -20,7 +21,8 @@
     { "source": "/case-studies/afuri", "destination": "/case-studies/afuri.html" },
     { "source": "/aesthetics", "destination": "/aesthetics.html" },
     { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/blog", "destination": "/blogs/index.html" }
+    { "source": "/blog", "destination": "/blogs/index.html" },
+    { "source": "/privacy", "destination": "/privacy.html" }
   ],
   "headers": [
     {

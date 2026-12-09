@@ -11,6 +11,7 @@ const routes = {
   '/case-studies/afuri': 'case-studies/afuri.html',
   '/aesthetics': 'aesthetics.html',
   '/contact': 'contact.html',
+  '/privacy': 'privacy.html',
   '/blog': 'blogs/index.html',
   '/blog/': 'blogs/index.html',
   '/blogs': 'blogs/index.html',
