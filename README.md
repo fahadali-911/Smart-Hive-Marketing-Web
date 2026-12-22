@@ -326,3 +326,5 @@ photo IDs: 4269274 (hero), 29648640, 4266947, 7446690, 4266930, 6663360,
 
 The audit CTA routes to `contact.html?source=growth-audit-cta#contact-form`,
 matching every other page. No blog-specific form or modal exists.
+
+Deployed via Vercel (Fahad Ali account)
