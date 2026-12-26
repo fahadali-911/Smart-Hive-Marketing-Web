@@ -197,6 +197,25 @@ in the one audit link (`/contact?source=growth-audit-cta#contact-form`).
 
 Shared styles for these pieces live in `site-shell.css`.
 
+## Home: "How SmartHive works" (The Growth Loop)
+
+The six-stage section on the home page is an interactive 3D journey: a curved
+row of cards on desktop, a 3 x 2 snake grid on tablet and a swipeable carousel
+on phones, with a detail panel per stage.
+
+| File | Purpose |
+| --- | --- |
+| `growth-loop.config.js` | All stage copy: title, description, icon, KPI name, tactics, tools, bottleneck |
+| `scripts/build-growth-loop.js` | Stamps the config into `home.html` (cards, detail panels, carousel dots) |
+| `growth-loop.css` | Layout and motion; 3D values (perspective, per-card rotateY/translateZ, layer depths) are commented custom properties |
+| `growth-loop.js` | Tilt, journey path and pulse, auto-play tour, keyboard, mobile carousel (no dependencies) |
+
+- Edit the copy in `growth-loop.config.js`, then run `npm run build:shared`.
+- `npm run check` fails if `home.html` is out of date with the config.
+- Never edit the `<!-- growth-loop:… -->` blocks in `home.html` by hand.
+- `prefers-reduced-motion` gets a flat, static version; without JavaScript every
+  card and detail panel is shown.
+
 ## Case Studies
 
 Case Studies follows the same structure as the Blog: one hub page plus one page

@@ -48,10 +48,7 @@
 
 /* Without JavaScript nothing waits for the observer. */
 html:not(.js) #smarthive-landing [data-reveal],
-html:not(.js) .hm-stage,
 html:not(.js) .hm-funnel svg > g:first-child > * { opacity: 1; transform: none; translate: none; scale: none; }
-html:not(.js) .hm-stage .hm-stage__dot { scale: none; }
-html:not(.js) .hm-stages::before { transform: none; }
 
 /* Section headings */
 .hm-head { max-width: 720px; margin-bottom: 52px; }
@@ -108,69 +105,6 @@ html:not(.js) .hm-stages::before { transform: none; }
 }
 #smarthive-landing .hm-system h2 { color: #fff !important; }
 .hm-system .hm-head .lead { color: #aebec8; }
-
-.hm-stages {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Connector between the first and last dot; draws in on reveal. */
-.hm-stages::before {
-  content: "";
-  position: absolute;
-  top: 27px;
-  left: calc(100% / 12);
-  right: calc(100% / 12);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(67, 213, 161, .75), rgba(201, 138, 44, .75));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.6s var(--hm-ease) .35s;
-}
-.hm-stages.visible::before { transform: scaleX(1); }
-
-.hm-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-.hm-stage__dot {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border: 1px solid rgba(67, 213, 161, .35);
-  border-radius: 50%;
-  background: #10212d;
-  color: var(--emerald);
-  font-size: 1rem;
-  transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .45s var(--hm-ease), box-shadow .35s ease;
-}
-.hm-stage__card {
-  flex: 1;
-  width: 100%;
-  padding: 22px 16px 24px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .03);
-  transition: background-color .35s ease, border-color .35s ease, translate .35s var(--hm-ease);
-}
-.hm-stage small { display: block; margin-bottom: 6px; color: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .16em; }
-#smarthive-landing .hm-stage h3 { margin: 0 0 8px; color: #fff; font-size: 1.22rem; }
-.hm-stage p { margin: 0; color: #aebec8; font-size: .84rem; line-height: 1.55; }
-.hm-stage:hover .hm-stage__card { background: rgba(255, 255, 255, .06); border-color: rgba(67, 213, 161, .3); translate: 0 -4px; }
-.hm-stage:hover .hm-stage__dot { background: var(--emerald); color: var(--navy); border-color: var(--emerald); transform: scale(1.08); box-shadow: 0 0 0 8px rgba(67, 213, 161, .12); }
-
-/* Stages arrive one after another once the list is revealed. */
-@media (prefers-reduced-motion: no-preference) {
-  .hm-stage { opacity: 0; translate: 0 18px; transition: opacity .7s var(--hm-ease), translate .7s var(--hm-ease); transition-delay: calc(var(--d, 0) * 120ms + 200ms); }
-  .hm-stage .hm-stage__dot { scale: .6; transition: scale .6s var(--hm-ease) calc(var(--d, 0) * 120ms + 260ms), background-color .35s ease, color .35s ease, border-color .35s ease, transform .45s var(--hm-ease), box-shadow .35s ease; }
-  .hm-stages.visible .hm-stage { opacity: 1; translate: 0 0; }
-  .hm-stages.visible .hm-stage__dot { scale: 1; }
-  #smarthive-landing main .hm-stages[data-reveal] { transform: none; }
-}
 
 .hm-system__foot {
   display: flex;
@@ -427,8 +361,6 @@ html:not(.js) .hm-stages::before { transform: none; }
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
-  .hm-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
-  .hm-stages::before { display: none; }
   .hm-card { padding: 28px 24px 24px; }
 }
 @media (max-width: 992px) {
@@ -443,13 +375,6 @@ html:not(.js) .hm-stages::before { transform: none; }
   .hm-head { margin-bottom: 40px; }
 }
 @media (max-width: 680px) {
-  /* Vertical timeline on phones */
-  .hm-stages { grid-template-columns: 1fr; row-gap: 14px; }
-  .hm-stages::before { display: block; top: 27px; bottom: 27px; left: 27px; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, rgba(67, 213, 161, .75), rgba(201, 138, 44, .75)); transform: scaleY(0); transform-origin: top; }
-  .hm-stages.visible::before { transform: scaleY(1); }
-  .hm-stage { flex-direction: row; align-items: flex-start; gap: 16px; text-align: left; }
-  .hm-stage__dot { flex: 0 0 54px; }
-  .hm-stage__card { padding: 16px 18px; }
   .hm-system__foot { flex-direction: column; align-items: flex-start; }
   .hm-system__foot p { align-items: flex-start; }
   .hm-system__foot p i { margin-top: 4px; }
@@ -462,8 +387,7 @@ html:not(.js) .hm-stages::before { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   #smarthive-landing main [data-reveal] { transition: none; }
-  .hm-stages::before { transform: none; transition: none; }
-  .hm-card, .hm-diff, .hm-leak, .hm-stat, .hm-stage__card, .hm-case__photo img { transition: none; }
+  .hm-card, .hm-diff, .hm-leak, .hm-stat, .hm-case__photo img { transition: none; }
 }
 
 /* --------------------------------------------------------------------------

@@ -952,6 +952,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="site-shell.css">
   <link rel="stylesheet" href="home-refinements.css">
   <link rel="stylesheet" href="home-redesign.css">
+  <link rel="stylesheet" href="growth-loop.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1071,24 +1072,199 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- 2. CORE SYSTEM -->
-    <section class="section system hm-system" id="how-it-works">
+    <!-- 2. CORE SYSTEM: "The Growth Loop" (growth-loop.css + growth-loop.js; stage copy in growth-loop.config.js) -->
+    <section class="section system hm-system gl" id="how-it-works" aria-labelledby="gl-heading">
       <div class="container">
-        <div class="hm-head hm-head--center" data-reveal>
-          <p class="eyebrow">How SmartHive works</p>
-          <h2>Six stages. <span class="heading-accent">One connected growth journey.</span></h2>
-          <p class="lead">Each stage has one job, and every stage strengthens the next.</p>
+        <div class="hm-head hm-head--center gl-head">
+          <p class="eyebrow gl-eyebrow">How SmartHive works</p>
+          <h2 class="gl-h2" id="gl-heading">Six stages. <span class="heading-accent">One connected growth journey.</span></h2>
+          <p class="lead gl-sub">Each stage has one job, and every stage strengthens the next.</p>
         </div>
-        <ol class="hm-stages" data-reveal>
-          <li class="hm-stage" style="--d:0"><span class="hm-stage__dot"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="hm-stage__card"><small>01</small><h3>Acquire</h3><p>Get found by the right patients.</p></div></li>
-          <li class="hm-stage" style="--d:1"><span class="hm-stage__dot"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span><div class="hm-stage__card"><small>02</small><h3>Convert</h3><p>Turn attention into inquiry.</p></div></li>
-          <li class="hm-stage" style="--d:2"><span class="hm-stage__dot"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><div class="hm-stage__card"><small>03</small><h3>Book</h3><p>Turn inquiries into appointments.</p></div></li>
-          <li class="hm-stage" style="--d:3"><span class="hm-stage__dot"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span><div class="hm-stage__card"><small>04</small><h3>Treat</h3><p>Deliver a better patient experience.</p></div></li>
-          <li class="hm-stage" style="--d:4"><span class="hm-stage__dot"><i class="fa-solid fa-gem" aria-hidden="true"></i></span><div class="hm-stage__card"><small>05</small><h3>Retain</h3><p>Turn appointments into relationships.</p></div></li>
-          <li class="hm-stage" style="--d:5"><span class="hm-stage__dot"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span><div class="hm-stage__card"><small>06</small><h3>Reactivate</h3><p>Reconnect lost momentum.</p></div></li>
-        </ol>
-        <div class="hm-system__foot" data-reveal>
-          <p><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><b>Across every stage:</b> measure, find the bottleneck, optimize.</span></p>
+
+        <div class="gl-board" data-growth-loop>
+          <div class="gl-scene">
+            <div class="gl-rig">
+              <div class="gl-cam">
+                <div class="gl-floor" aria-hidden="true"></div>
+                <div class="gl-spot" aria-hidden="true"></div>
+                <svg class="gl-path" aria-hidden="true" focusable="false"></svg>
+                <ol class="gl-stages" role="tablist" aria-label="Growth journey stages">
+          <!-- growth-loop:cards -->
+          <li class="gl-item" role="presentation" style="--i:0">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-acquire" aria-controls="gl-detail-acquire" aria-selected="true" tabindex="0" aria-label="Stage 01: Acquire" aria-describedby="gl-desc-acquire gl-kpi-acquire">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">01</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Acquire</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-acquire">Get found by the right patients.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-acquire"><span class="gl-kpi__k">Tracks</span> Cost per lead</span>
+              </span>
+            </button>
+          </li>
+          <li class="gl-item" role="presentation" style="--i:1">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-convert" aria-controls="gl-detail-convert" aria-selected="false" tabindex="-1" aria-label="Stage 02: Convert" aria-describedby="gl-desc-convert gl-kpi-convert">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">02</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Convert</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-convert">Turn attention into inquiry.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-convert"><span class="gl-kpi__k">Tracks</span> Inquiry rate</span>
+              </span>
+            </button>
+          </li>
+          <li class="gl-item" role="presentation" style="--i:2">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-book" aria-controls="gl-detail-book" aria-selected="false" tabindex="-1" aria-label="Stage 03: Book" aria-describedby="gl-desc-book gl-kpi-book">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">03</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Book</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-book">Turn inquiries into appointments.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-book"><span class="gl-kpi__k">Tracks</span> Show-up rate</span>
+              </span>
+            </button>
+          </li>
+          <li class="gl-item" role="presentation" style="--i:3">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-treat" aria-controls="gl-detail-treat" aria-selected="false" tabindex="-1" aria-label="Stage 04: Treat" aria-describedby="gl-desc-treat gl-kpi-treat">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">04</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Treat</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-treat">Deliver a better patient experience.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-treat"><span class="gl-kpi__k">Tracks</span> Patient satisfaction</span>
+              </span>
+            </button>
+          </li>
+          <li class="gl-item" role="presentation" style="--i:4">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-retain" aria-controls="gl-detail-retain" aria-selected="false" tabindex="-1" aria-label="Stage 05: Retain" aria-describedby="gl-desc-retain gl-kpi-retain">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">05</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-gem"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Retain</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-retain">Turn appointments into relationships.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-retain"><span class="gl-kpi__k">Tracks</span> Repeat visits</span>
+              </span>
+            </button>
+          </li>
+          <li class="gl-item" role="presentation" style="--i:5">
+            <button class="gl-pos" type="button" role="tab" id="gl-tab-reactivate" aria-controls="gl-detail-reactivate" aria-selected="false" tabindex="-1" aria-label="Stage 06: Reactivate" aria-describedby="gl-desc-reactivate gl-kpi-reactivate">
+              <span class="gl-card">
+                <span class="gl-card__glare" aria-hidden="true"><span></span></span>
+                <span class="gl-card__top gl-layer" style="--z:6px" aria-hidden="true"><span class="gl-num">06</span><span class="gl-rule"></span><span class="gl-label">Stage</span></span>
+                <span class="gl-icon gl-layer" style="--z:40px" aria-hidden="true"><i class="fa-solid fa-rotate-left"></i></span>
+                <span class="gl-title gl-layer" style="--z:25px" aria-hidden="true">Reactivate</span>
+                <span class="gl-desc gl-layer" style="--z:10px" id="gl-desc-reactivate">Reconnect lost momentum.</span>
+                <span class="gl-kpi gl-layer" style="--z:10px" id="gl-kpi-reactivate"><span class="gl-kpi__k">Tracks</span> Win-back rate</span>
+              </span>
+            </button>
+          </li>
+          <!-- /growth-loop:cards -->
+                </ol>
+              </div>
+              <div class="gl-carousel-ui" aria-hidden="true">
+                <span class="gl-count"><b>01</b> / 06</span>
+                <span class="gl-dots"><!-- growth-loop:dots --><span class="gl-dot is-current"></span><span class="gl-dot"></span><span class="gl-dot"></span><span class="gl-dot"></span><span class="gl-dot"></span><span class="gl-dot"></span><!-- /growth-loop:dots --></span>
+              </div>
+              <div class="gl-tour" hidden>
+                <div class="gl-progress" aria-hidden="true"><span></span></div>
+                <button class="gl-tour__btn" type="button"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause tour</span></button>
+              </div>
+            </div>
+            <div class="gl-panel" id="gl-panel">
+              <div class="gl-panel__clip">
+                <div class="gl-panel__stack">
+          <!-- growth-loop:details -->
+              <div class="gl-detail is-current" role="tabpanel" id="gl-detail-acquire" aria-labelledby="gl-tab-acquire" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">01</span>
+                  <h3 class="gl-detail__title">Acquire</h3>
+                  <p class="gl-detail__lede">Get found by the right patients.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Google and Meta ads aimed at high-intent local patients</li><li>Local SEO for treatment and location searches</li><li>Google Business Profile optimization and reviews</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-brands fa-google" aria-hidden="true"></i>Google Ads</li><li><i class="fa-brands fa-meta" aria-hidden="true"></i>Meta Ads</li><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Google Business Profile</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Cost per lead</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Ad spend sends traffic to pages that were never built to convert it.</p></div>
+                </div>
+              </div>
+              <div class="gl-detail" role="tabpanel" id="gl-detail-convert" aria-labelledby="gl-tab-convert" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">02</span>
+                  <h3 class="gl-detail__title">Convert</h3>
+                  <p class="gl-detail__lede">Turn attention into inquiry.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Treatment landing pages with one clear next step</li><li>Short, mobile-first inquiry forms</li><li>Offers and proof placed where patients decide</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i>Landing pages</li><li><i class="fa-solid fa-list-check" aria-hidden="true"></i>Web forms</li><li><i class="fa-solid fa-phone" aria-hidden="true"></i>Call tracking</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Inquiry rate</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Visitors leave because the next step is unclear or the form is too long.</p></div>
+                </div>
+              </div>
+              <div class="gl-detail" role="tabpanel" id="gl-detail-book" aria-labelledby="gl-tab-book" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">03</span>
+                  <h3 class="gl-detail__title">Book</h3>
+                  <p class="gl-detail__lede">Turn inquiries into appointments.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Instant lead follow-up by text and email</li><li>Online booking linked to your calendar</li><li>Automated reminders that reduce no-shows</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>CRM automation</li><li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Online booking</li><li><i class="fa-solid fa-comment-sms" aria-hidden="true"></i>SMS reminders</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Show-up rate</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Leads are not followed up within 5 minutes.</p></div>
+                </div>
+              </div>
+              <div class="gl-detail" role="tabpanel" id="gl-detail-treat" aria-labelledby="gl-tab-treat" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">04</span>
+                  <h3 class="gl-detail__title">Treat</h3>
+                  <p class="gl-detail__lede">Deliver a better patient experience.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Pre-visit messages that set expectations</li><li>Post-treatment check-ins and care instructions</li><li>Feedback requests after every visit</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>Patient surveys</li><li><i class="fa-solid fa-star" aria-hidden="true"></i>Review requests</li><li><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Patient satisfaction</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Great treatments, but no system for capturing feedback and reviews.</p></div>
+                </div>
+              </div>
+              <div class="gl-detail" role="tabpanel" id="gl-detail-retain" aria-labelledby="gl-tab-retain" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">05</span>
+                  <h3 class="gl-detail__title">Retain</h3>
+                  <p class="gl-detail__lede">Turn appointments into relationships.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Rebooking prompts timed to each treatment cycle</li><li>Membership programs that reward loyalty</li><li>Personal follow-ups between visits</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-solid fa-id-card" aria-hidden="true"></i>Memberships</li><li><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</li><li><i class="fa-solid fa-comment-sms" aria-hidden="true"></i>SMS</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Repeat visits</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Patients are not rebooked before they leave the clinic.</p></div>
+                </div>
+              </div>
+              <div class="gl-detail" role="tabpanel" id="gl-detail-reactivate" aria-labelledby="gl-tab-reactivate" tabindex="0">
+                <div class="gl-detail__head">
+                  <span class="gl-detail__num" aria-hidden="true">06</span>
+                  <h3 class="gl-detail__title">Reactivate</h3>
+                  <p class="gl-detail__lede">Reconnect lost momentum.</p>
+                </div>
+                <div class="gl-detail__grid">
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we do</h4><ul class="gl-tactics"><li>Segmenting lapsed patients by last treatment</li><li>Win-back campaigns with a reason to return</li><li>Routing re-engaged patients back into booking</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">Tools</h4><ul class="gl-tools"><li><i class="fa-solid fa-database" aria-hidden="true"></i>Patient database</li><li><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Win-back campaigns</li><li><i class="fa-solid fa-comment-sms" aria-hidden="true"></i>SMS</li></ul></div>
+                  <div class="gl-detail__col"><h4 class="gl-detail__label">What we measure</h4><p class="gl-measure">Win-back rate</p></div>
+                  <div class="gl-detail__col gl-detail__col--warn"><h4 class="gl-detail__label">Common bottleneck</h4><p class="gl-bottleneck">Past patients are never contacted again after their last visit.</p></div>
+                </div>
+              </div>
+          <!-- /growth-loop:details -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hm-system__foot gl-foot">
+          <p><svg class="gl-chart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="gl-chart__axis" d="M3 3v18h18"/><path class="gl-chart__line" pathLength="1" d="M6.5 15.5l4-4.5 3.5 3 5.5-6.5"/></svg><span><b>Across every stage:</b> measure, find the bottleneck, optimize.</span></p>
           <a class="hm-link hm-link--light" href="/how-we-grow">Explore How We Grow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -1435,5 +1611,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </script>
   <script src="audit-modal.js"></script>
   <script src="home-hero-carousel.js" defer></script>
+  <script src="growth-loop.js" defer></script>
 </body>
 </html>
