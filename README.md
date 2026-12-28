@@ -208,7 +208,7 @@ on phones, with a detail panel per stage.
 | `growth-loop.config.js` | All stage copy: title, description, icon, KPI name, tactics, tools, bottleneck |
 | `scripts/build-growth-loop.js` | Stamps the config into `home.html` (cards, detail panels, carousel dots) |
 | `growth-loop.css` | Layout and motion; 3D values (perspective, per-card rotateY/translateZ, layer depths) are commented custom properties |
-| `growth-loop.js` | Tilt, journey path and pulse, auto-play tour, keyboard, mobile carousel (no dependencies) |
+| `growth-loop.js` | Hover-driven tour (pauses under the cursor, on focus and after a tap), card pop-up and tilt, journey path and pulse, mobile carousel (no dependencies) |
 
 - Edit the copy in `growth-loop.config.js`, then run `npm run build:shared`.
 - `npm run check` fails if `home.html` is out of date with the config.
